@@ -18,9 +18,8 @@ export default function LoginPage() {
     });
 
     const data = await res.json();
-    if (res.ok && data.token) {
-      localStorage.setItem('auth_token', data.token);
-      setMessage('Вхід виконано. JWT збережено в localStorage.');
+    if (res.ok && data.success) {
+      setMessage('Вхід виконано. JWT збережено в HttpOnly cookie.');
     } else {
       setMessage(data.error ?? 'Помилка входу');
     }
